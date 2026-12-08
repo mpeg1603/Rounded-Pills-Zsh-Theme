@@ -3,7 +3,7 @@
 A two-line, rounded powerline prompt for [zsh](https://www.zsh.org) / [oh-my-zsh](https://github.com/ohmyzsh/ohmyzsh), written as a rewrite of the `agnosterzak`/`agnoster` themes.
 
 ```
-╭─ ✘ 1   ~/projects/app   main ↑1 ●2 ✚1 ─────────────── ⏱ 4s 🐍 venv  ♥ 87% 09.12.26 00:30 
+╭─ x 1   ~/projects/app   main ↑1 *2 +1 ─────────────── ~4s  py:venv  bat:87%  09.12.26 00:30 
 ╰─ @null 
 ```
 
@@ -15,7 +15,7 @@ A two-line, rounded powerline prompt for [zsh](https://www.zsh.org) / [oh-my-zsh
   - on narrow terminals the right-hand segments are dropped first (least important last), then git info is compacted, then the path is truncated with `…`
 - **Status segment** — exit code of the previous command, root indicator, and background job count; hidden when everything is clean so it stays out of the way
 - **Rich git segment** — branch name (or detached commit), ahead/behind counts, staged/modified/deleted/untracked file counts, stash count, current tag, and in-progress `REBASE` / `MERGE` / `PICK` / `BISECT` state. The pill color reflects repo health: clean, dirty, or conflicts
-- **Right-hand context** — duration of slow commands (`⏱ 4s`), active Python virtualenv name, discharging battery level (color-coded by percentage), and the current date/time
+- **Right-hand context** — duration of slow commands (`~4s`), active Python virtualenv name, discharging battery level (color-coded by percentage), and the current date/time
 - **User pill** on line 2 — `@user` locally, `user@host` over SSH, red when root
 - **Linux console support** — on a real VT (`TERM=linux`, e.g. Ctrl+Alt+F2) powerline glyphs don't exist and palette color 0 equals the screen background, so the theme switches to a CP437 block-character glyph set with visible pill backgrounds, and optionally loads the built-in **Orchid Dusk** console palette
 - **Theme-aware colors** — all colors use ANSI indices, so the prompt automatically follows your terminal's active color scheme (e.g. kitty themes)
@@ -23,7 +23,7 @@ A two-line, rounded powerline prompt for [zsh](https://www.zsh.org) / [oh-my-zsh
 ## Requirements
 
 - zsh + oh-my-zsh
-- A Powerline/Nerd Font is recommended for proper glyph rendering in terminals (`✘`, powerline arrows, git icons). The Linux console fallback works without any special font.
+- A Powerline-patched font is recommended for the rounded pill caps (`\ue0b6`/`\ue0b4`) in GUI terminals. All status markers use clean plain-text/CP437 characters (no emojis), and the Linux console fallback works without any special font.
 
 ## Installation
 
@@ -70,14 +70,14 @@ source $ZSH/oh-my-zsh.sh
 
 | Segment            | Shown when                                            |
 | ------------------ | ----------------------------------------------------- |
-| `✘ <code>`         | previous command exited non-zero                      |
-| root marker        | running as root                                       |
-| jobs count         | background jobs are running                           |
+| `x <code>`         | previous command exited non-zero                      |
+| `#` (root marker)  | running as root                                       |
+| `& <n>` (jobs)     | background jobs are running                           |
 | path               | always (truncated on narrow terminals)                |
 | git pill           | inside a git work tree                                |
-| `⏱ duration`       | last command took at least `AKR_CMD_MIN_SECS` seconds |
-| venv name          | a Python virtualenv is active                         |
-| battery %          | battery exists and is discharging                     |
+| `~duration`        | last command took at least `AKR_CMD_MIN_SECS` seconds |
+| `py:<venv>`        | a Python virtualenv is active                         |
+| `bat:<pct>%`       | battery exists and is discharging                     |
 | date/time          | always, if there's room on the right side             |
 
 ## Credits

@@ -1,9 +1,9 @@
 # vim:ft=zsh ts=2 sw=2 sts=2
 #
-# agnosterzak-rounded - two-line, rounded powerline prompt
+# rounded-pills - two-line, rounded powerline prompt
 # (rewrite of the agnosterzak/agnoster themes)
 #
-#   ╭─ ✘ 1  ~/projects/app   main ↑1 ●2 ✚1  ─────────────   4s  09.12.26 00:30 
+#   ╭─ x 1  ~/projects/app  main ↑1 *2 +1  ───────────────  ~4s  09.12.26 00:30 
 #   ╰─ @null 
 #
 # * line 1 stretches to the window width; on narrow windows the right side is
@@ -32,14 +32,15 @@ export VIRTUAL_ENV_DISABLE_PROMPT=1
 export NEWT_COLORS
 
 ### Glyphs --------------------------------------------------------------------
+# Clean typographic/CP437 markers (no emojis or icon pictographs)
 typeset -gA AKR_G
 if [[ $TERM == linux ]]; then
   # kernel console font (CP437): block halves and box lines only
   AKR_G=(
     top '┌─' bot '└─' fill '─' trunc '..'
     lcap '▐' rcap '▌' sep '▌' rsep '▐'
-    err 'x' root '#' jobs '&' dur '' venv 'py:' bat 'bat:'
-    branch '' detached ':' clean '=' staged '+' modified '*' deleted '-'
+    err 'x' root '#' jobs '&' dur '~' venv 'py:' bat 'bat:'
+    branch '' detached '@' clean '=' staged '+' modified '*' deleted '-'
     untracked '?' stash '$' conflict '!' ahead '↑' behind '↓' tag 'tag:'
   )
   _akr_tty=1
@@ -49,9 +50,9 @@ else
   AKR_G=(
     top '╭─' bot '╰─' fill '─' trunc '…'
     lcap $'\ue0b6' rcap $'\ue0b4' sep $'\ue0b4' rsep $'\ue0b6'
-    err '✘' root $'\uf0e7' jobs $'\uf013' dur $'\uf252 ' venv $'\ue73c ' bat '♥ '
-    branch $'\ue0a0 ' detached '➦ ' clean '✔' staged '✚' modified '●' deleted '✖'
-    untracked '?' stash '⚑' conflict $'\uf071 ' ahead '↑' behind '↓' tag $'\uf02b '
+    err 'x' root '#' jobs '&' dur '~' venv 'py:' bat 'bat:'
+    branch '' detached '@' clean '=' staged '+' modified '*' deleted '-'
+    untracked '?' stash '$' conflict '!' ahead '↑' behind '↓' tag 'tag:'
   )
   _akr_tty=0
   _akr_bold='%B' _akr_nobold='%b'
@@ -62,8 +63,8 @@ fi
 # Only emit raw Linux VT palette escapes on an actual virtual console (/dev/ttyN)
 if (( _akr_tty )) && [[ $AKR_TTY_PALETTE == 1 && ${TTY:-$(tty 2>/dev/null)} == /dev/tty[0-9]* ]]; then
   () {
-    local -a pal=(0d0b12 ee5880 68c0d8 d876cc 9e84e6 ea84be 7ba2e0 e4d9e8
-                  807793 fa84a3 94dcee eca2e3 bdb0f5 f7abd6 a6c3f2 f5eff9)
+    local -a pal=(0e0c12 de6293 a887d9 cc7ec4 b982de e086bc c49fdb e0d6e6
+                  80788e ec8cb0 c5ade8 e0a6da d3acf0 f0add5 dcc2ed f3edf7)
     local i
     for i in {1..16}; do printf '\e]P%x%s' $((i - 1)) $pal[i]; done
   }
