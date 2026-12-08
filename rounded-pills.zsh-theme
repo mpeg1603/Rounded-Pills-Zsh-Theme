@@ -3,7 +3,7 @@
 # rounded-pills - two-line, rounded powerline prompt
 # (rewrite of the agnosterzak/agnoster themes)
 #
-#   ╭─ x 1  ~/projects/app  main ↑1 *2 +1  ───────────────  ~4s  09.12.26 00:30 
+#   ╭─  1  ~/projects/app   main ↑1 ●2 1  ─────────────   4s  09.12.26 00:30 
 #   ╰─ @null 
 #
 # * line 1 stretches to the window width; on narrow windows the right side is
@@ -32,10 +32,10 @@ export VIRTUAL_ENV_DISABLE_PROMPT=1
 export NEWT_COLORS
 
 ### Glyphs --------------------------------------------------------------------
-# Clean typographic/CP437 markers (no emojis or icon pictographs)
+# Monochrome Nerd Font PUA glyphs in GUI (never trigger colored emoji fallback);
+# pure CP437/ASCII fallback on the raw Linux console (TERM=linux, Ctrl+Alt+F2).
 typeset -gA AKR_G
 if [[ $TERM == linux ]]; then
-  # kernel console font (CP437): block halves and box lines only
   AKR_G=(
     top '┌─' bot '└─' fill '─' trunc '..'
     lcap '▐' rcap '▌' sep '▌' rsep '▐'
@@ -50,9 +50,9 @@ else
   AKR_G=(
     top '╭─' bot '╰─' fill '─' trunc '…'
     lcap $'\ue0b6' rcap $'\ue0b4' sep $'\ue0b4' rsep $'\ue0b6'
-    err 'x' root '#' jobs '&' dur '~' venv 'py:' bat 'bat:'
-    branch '' detached '@' clean '=' staged '+' modified '*' deleted '-'
-    untracked '?' stash '$' conflict '!' ahead '↑' behind '↓' tag 'tag:'
+    err $'\uf00d' root $'\uf0e7' jobs $'\uf013' dur $'\uf252 ' venv $'\ue73c ' bat $'\uf240 '
+    branch $'\ue0a0 ' detached $'\uf417 ' clean $'\uf00c' staged $'\uf067' modified '●' deleted $'\uf068'
+    untracked '?' stash $'\uf024' conflict $'\uf071 ' ahead '↑' behind '↓' tag $'\uf02b '
   )
   _akr_tty=0
   _akr_bold='%B' _akr_nobold='%b'
